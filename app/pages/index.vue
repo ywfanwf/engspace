@@ -341,10 +341,12 @@ function triggerHeroUpload() {
   heroFileInput.value?.click()
 }
 
-function onHeroFile(e: Event) {
+async function onHeroFile(e: Event) {
   const input = e.target as HTMLInputElement
   const file = input.files?.[0]
-  if (file) heroUploadedName.value = file.name
+  if (!file) return
+  heroUploadedName.value = file.name
+  await navigateTo('/design')
 }
 
 function updateSlider(clientX: number) {

@@ -92,7 +92,7 @@ header[id] {
 }
 
 .brand-word {
-  font-family: Syne, sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
   font-size: 1.2rem;
   letter-spacing: -0.03em;
@@ -794,4 +794,170 @@ footer a {
 
 footer a:hover {
   color: var(--brand);
+}
+
+.legal-hero {
+  background:
+    radial-gradient(ellipse 70% 50% at 20% -10%, rgba(4, 77, 180, 0.1), transparent 55%),
+    linear-gradient(180deg, #f4f7fc 0%, #f7f9fc 100%);
+}
+
+.style-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 5.5rem;
+  padding: 0.7rem 0.4rem;
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border));
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.style-pick:hover {
+  border-color: rgba(4, 77, 180, 0.4);
+}
+
+.style-pick.is-active {
+  border-color: var(--brand);
+  background: rgba(4, 77, 180, 0.06);
+  color: var(--brand);
+}
+
+.style-pick-icon {
+  display: inline-flex;
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.style-pick-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.style-pick-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .style-pick {
+    min-height: 6.25rem;
+    gap: 0.55rem;
+    padding: 0.85rem 0.5rem;
+  }
+
+  .style-pick-icon {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .style-pick-label {
+    font-size: 0.88rem;
+  }
+}
+
+.coin-icon {
+  flex-shrink: 0;
+}
+
+.auth-field {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border));
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  padding: 0.85rem 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-field::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+.auth-field:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.auth-field:not(:disabled):focus {
+  outline: none;
+  border-color: rgba(4, 77, 180, 0.45);
+  box-shadow: 0 0 0 3px rgba(4, 77, 180, 0.12);
+}
+
+.legal-prose {
+  color: hsl(var(--muted-foreground));
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.legal-prose > p,
+.legal-prose article {
+  margin-top: 2.25rem;
+}
+
+.legal-prose > p:first-child,
+.legal-prose > .legal-callout:first-child {
+  margin-top: 0;
+}
+
+.legal-prose h2 {
+  margin: 0 0 0.85rem;
+  font-family: 'Open Sans', sans-serif;
+  font-size: clamp(1.45rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.legal-prose h3 {
+  margin: 1.35rem 0 0.55rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.legal-prose p + p {
+  margin-top: 0.9rem;
+}
+
+.legal-prose ul {
+  margin: 0.85rem 0 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.legal-prose li + li {
+  margin-top: 0.55rem;
+}
+
+.legal-prose a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.legal-prose a:hover {
+  color: var(--brand-hover);
+}
+
+.legal-callout {
+  padding: 1.15rem 1.2rem;
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border));
+  background:
+    linear-gradient(180deg, rgba(4, 77, 180, 0.06), transparent 70%),
+    #fff;
+  color: var(--ink);
 }

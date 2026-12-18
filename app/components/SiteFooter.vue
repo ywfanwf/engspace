@@ -7,7 +7,12 @@ const footerLinks = [
   { id: 'compare', label: 'Compare' },
   { id: 'latest', label: 'Latest designs' },
   { id: 'faq', label: 'FAQ' },
-  { id: 'top', label: 'Login' },
+]
+
+const legalLinks = [
+  { to: '/terms', label: 'Terms' },
+  { to: '/policy', label: 'Policy' },
+  { to: '/contact', label: 'Contact' },
 ]
 </script>
 
@@ -31,10 +36,22 @@ const footerLinks = [
         >
           {{ link.label }}
         </a>
+        <NuxtLink to="/login">Login</NuxtLink>
       </div>
     </div>
-    <p class="mx-auto max-w-6xl mt-8 text-sm text-[hsl(var(--muted-foreground))]">
-      © 2026 GoGoSpace
-    </p>
+    <div class="mx-auto max-w-6xl mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <p class="text-sm text-[hsl(var(--muted-foreground))]">
+        © 2026 GoGoSpace
+      </p>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <NuxtLink
+          v-for="link in legalLinks"
+          :key="link.to"
+          :to="link.to"
+        >
+          {{ link.label }}
+        </NuxtLink>
+      </div>
+    </div>
   </footer>
 </template>

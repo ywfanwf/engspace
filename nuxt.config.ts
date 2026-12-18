@@ -20,7 +20,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Open+Sans:wght@600;700;800&display=swap',
         },
       ],
     },
@@ -59,7 +59,7 @@ export default defineNuxtConfig({
             },
           },
           fontFamily: {
-            display: ['Syne', 'sans-serif'],
+            display: ['Open Sans', 'sans-serif'],
             sans: ['Figtree', 'sans-serif'],
           },
           borderRadius: {

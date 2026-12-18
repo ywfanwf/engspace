@@ -39,9 +39,9 @@ async function onUploadClick() {
 
       <div class="nav-actions">
         <NuxtLink
-          to="/#top"
+          to="/login"
           class="btn btn-outline nav-btn-login !py-2 !px-3.5 sm:!px-5 text-sm sm:text-base"
-          @click.prevent="scrollToSection('top')"
+          @click="mobileNavOpen = false"
         >
           Login
         </NuxtLink>
@@ -79,7 +79,7 @@ async function onUploadClick() {
       >
         {{ link.label }}
       </a>
-      <a href="/#top" @click.prevent="scrollToSection('top')">Login</a>
+      <NuxtLink to="/login" @click="mobileNavOpen = false">Login</NuxtLink>
       <a href="/#top" @click.prevent="onUploadClick">Upload photo</a>
     </div>
   </nav>
