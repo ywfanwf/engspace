@@ -5,6 +5,15 @@ export default defineNuxtConfig({
 
   modules: ['@nuxtjs/tailwindcss'],
 
+  runtimeConfig: {
+    supabaseUrl: '',
+    supabaseAnonKey: '',
+    supabaseServiceRoleKey: '',
+    public: {
+      siteUrl: 'http://localhost:3000',
+    },
+  },
+
   app: {
     head: {
       title: 'GoGoSpace — AI interior design',

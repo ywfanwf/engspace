@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { scrollToSection } = useSectionNav()
+const { loggedIn, logout, pending } = useAuth()
 
 const footerLinks = [
   { id: 'features', label: 'Features' },
@@ -14,6 +15,11 @@ const legalLinks = [
   { to: '/policy', label: 'Policy' },
   { to: '/contact', label: 'Contact' },
 ]
+
+async function onLogout() {
+  await logout()
+  await navigateTo('/login')
+}
 </script>
 
 <template>
@@ -36,7 +42,13 @@ const legalLinks = [
         >
           {{ link.label }}
         </a>
-        <NuxtLink to="/login">Login</NuxtLink>
+        <template v-if="loggedIn">
+          <NuxtLink to="/dashboard">Dashboard</NuxtLink>
+          <button type="button" class="hover:underline" :disabled="pending" @click="onLogout">
+            Log out
+          </button>
+        </template>
+        <NuxtLink v-else to="/login">Login</NuxtLink>
       </div>
     </div>
     <div class="mx-auto max-w-6xl mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

@@ -6,8 +6,12 @@ Nuxt app for the GoGoSpace AI interior design marketing site.
 
 ```bash
 npm install
+cp .env.example .env
+# Fill Supabase keys — see supabase/SETUP.md
 npm run dev
 ```
+
+Auth + credits use a Nuxt BFF over Supabase. Full dashboard steps, migration, and test-user seed: [`supabase/SETUP.md`](supabase/SETUP.md).
 
 ## Structure
 
@@ -15,4 +19,6 @@ npm run dev
 - `app/components/SiteFooter.vue` — reusable site footer
 - `app/layouts/default.vue` — wraps pages with header + footer
 - `app/pages/index.vue` — homepage
+- `server/api/` — Nuxt Nitro auth and profile APIs
+- `supabase/` — SQL migrations and setup docs
 - `public/images/` — static images

@@ -7,10 +7,12 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "seed:test-user": "node --env-file=.env scripts/seed-test-user.mjs"
   },
   "dependencies": {
     "@nuxtjs/tailwindcss": "^6.14.0",
+    "@supabase/supabase-js": "^2.120.1",
     "nuxt": "^4.7.1",
     "vue": "^3.5.46",
     "vue-router": "^5.5.3"

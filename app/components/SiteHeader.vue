@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { mobileNavOpen, scrollToSection } = useSectionNav()
 const { triggerUpload } = useUploadAction()
+const { loggedIn, user, logout, pending } = useAuth()
 
 const navLinks = [
   { id: 'features', label: 'Features' },
@@ -14,6 +15,12 @@ const navLinks = [
 async function onUploadClick() {
   mobileNavOpen.value = false
   await triggerUpload()
+}
+
+async function onLogout() {
+  mobileNavOpen.value = false
+  await logout()
+  await navigateTo('/login')
 }
 </script>
 
@@ -38,7 +45,25 @@ async function onUploadClick() {
       </div>
 
       <div class="nav-actions">
+        <template v-if="loggedIn">
+          <NuxtLink
+            to="/dashboard"
+            class="btn btn-outline nav-btn-login !py-2 !px-3.5 sm:!px-5 text-sm sm:text-base"
+            @click="mobileNavOpen = false"
+          >
+            Dashboard
+          </NuxtLink>
+          <button
+            type="button"
+            class="btn btn-outline !py-2 !px-3.5 sm:!px-5 text-sm sm:text-base hidden sm:inline-flex"
+            :disabled="pending"
+            @click="onLogout"
+          >
+            Log out
+          </button>
+        </template>
         <NuxtLink
+          v-else
           to="/login"
           class="btn btn-outline nav-btn-login !py-2 !px-3.5 sm:!px-5 text-sm sm:text-base"
           @click="mobileNavOpen = false"
@@ -46,6 +71,7 @@ async function onUploadClick() {
           Login
         </NuxtLink>
         <button
+          v-if="!loggedIn"
           type="button"
           class="btn btn-primary !py-2 !px-3 sm:!px-5 text-sm sm:text-base hidden min-[380px]:inline-flex"
           @click="onUploadClick"
@@ -79,8 +105,14 @@ async function onUploadClick() {
       >
         {{ link.label }}
       </a>
-      <NuxtLink to="/login" @click="mobileNavOpen = false">Login</NuxtLink>
-      <a href="/#top" @click.prevent="onUploadClick">Upload photo</a>
+      <template v-if="loggedIn">
+        <NuxtLink to="/dashboard" @click="mobileNavOpen = false">Dashboard</NuxtLink>
+        <button type="button" class="text-left" :disabled="pending" @click="onLogout">
+          Log out{{ user?.email ? ` (${user.email})` : '' }}
+        </button>
+      </template>
+      <NuxtLink v-else to="/login" @click="mobileNavOpen = false">Login</NuxtLink>
+      <a v-if="!loggedIn" href="/#top" @click.prevent="onUploadClick">Upload photo</a>
     </div>
   </nav>
 </template>

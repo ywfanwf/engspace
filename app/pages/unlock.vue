@@ -1,8 +1,4 @@
 <script setup lang="ts">
-definePageMeta({
-  layout: 'blank',
-})
-
 useHead({
   title: 'Unlock your designs — GoGoSpace',
   meta: [

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const route = useRoute()
-const credits = 12
+const { profile, logout, pending } = useAuth()
+
+const credits = computed(() => profile.value?.credits ?? 0)
 
 const navItems = [
   { to: '/dashboard', label: 'Past Projects', icon: 'projects', exact: true },
@@ -11,6 +13,11 @@ const navItems = [
 function isActive(item: (typeof navItems)[number]) {
   if (item.exact) return route.path === item.to
   return route.path.startsWith(item.to)
+}
+
+async function onSignOut() {
+  await logout()
+  await navigateTo('/login')
 }
 </script>
 
@@ -80,7 +87,12 @@ function isActive(item: (typeof navItems)[number]) {
       </div>
 
       <div class="dashboard-sidebar-bottom">
-        <NuxtLink to="/login" class="dashboard-signout">
+        <button
+          type="button"
+          class="dashboard-signout"
+          :disabled="pending"
+          @click="onSignOut"
+        >
           <span class="dashboard-nav-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M10 7V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-2" stroke-linecap="round" />
@@ -88,7 +100,7 @@ function isActive(item: (typeof navItems)[number]) {
             </svg>
           </span>
           Sign out
-        </NuxtLink>
+        </button>
       </div>
     </aside>
 
