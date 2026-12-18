@@ -22,7 +22,7 @@ useHead({
           Layout placeholder for signing in to GoGoSpace. Auth wiring comes later.
         </p>
 
-        <form class="mt-8 space-y-5 text-left" @submit.prevent>
+        <form class="mt-8 space-y-5 text-left" @submit.prevent="navigateTo('/dashboard')">
           <label class="block">
             <span class="text-sm font-semibold text-[var(--ink)]">Email</span>
             <input
@@ -31,7 +31,6 @@ useHead({
               autocomplete="email"
               placeholder="you@example.com"
               class="auth-field mt-2"
-              disabled
             >
           </label>
 
@@ -51,11 +50,10 @@ useHead({
               autocomplete="current-password"
               placeholder="••••••••"
               class="auth-field mt-2"
-              disabled
             >
           </label>
 
-          <button type="submit" class="btn btn-primary w-full !py-3.5 text-base" disabled>
+          <button type="submit" class="btn btn-primary w-full !py-3.5 text-base">
             Log in
           </button>
         </form>
