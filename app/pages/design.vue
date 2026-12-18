@@ -22,24 +22,28 @@ const styles = [
 
 const selectedStyle = ref<(typeof styles)[number]['name']>(styles[0].name)
 const previewImage = '/images/original.jpg'
+
+async function startDesign() {
+  await navigateTo('/scan')
+}
 </script>
 
 <template>
   <main>
     <section class="legal-hero px-4 sm:px-8 lg:px-12 pt-8 sm:pt-10 pb-4">
-      <div class="mx-auto max-w-3xl anim-rise">
+      <div class="mx-auto max-w-3xl text-center anim-rise">
         <p class="text-base font-semibold tracking-[0.14em] uppercase text-[var(--brand)]">Design</p>
         <h1 class="mt-3 font-display text-[clamp(2rem,4.5vw,3rem)] leading-tight tracking-tight text-[var(--ink)]">
           Your uploaded space
         </h1>
-        <p class="mt-3 max-w-2xl text-[1.1rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
+        <p class="mt-3 mx-auto max-w-2xl text-[1.1rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
           Review your photo, pick a style, then start a redesign for 1 coin.
         </p>
       </div>
     </section>
 
     <section class="px-4 sm:px-8 lg:px-12 pb-4 sm:pb-6">
-      <div class="mx-auto max-w-3xl anim-rise d1">
+      <div class="mx-auto max-w-3xl flex justify-center anim-rise d1">
         <div class="w-44 sm:w-56 overflow-hidden rounded-[var(--radius)] border border-[hsl(var(--border))] bg-[var(--mist)] aspect-[4/3]">
           <img
             :src="previewImage"
@@ -51,12 +55,12 @@ const previewImage = '/images/original.jpg'
     </section>
 
     <section class="px-4 sm:px-8 lg:px-12 section-pad pt-6 sm:pt-8">
-      <div class="mx-auto max-w-3xl">
+      <div class="mx-auto max-w-3xl text-center">
         <div class="anim-rise d2">
           <h2 class="font-display text-[1.55rem] sm:text-[1.75rem] tracking-tight text-[var(--ink)]">
             Choose a design style
           </h2>
-          <p class="mt-2 text-[1.05rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
+          <p class="mt-2 mx-auto max-w-xl text-[1.05rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
             Keep your layout. Swap materials, furniture, and mood.
           </p>
 
@@ -114,11 +118,11 @@ const previewImage = '/images/original.jpg'
           </div>
         </div>
 
-        <div class="mt-10 sm:mt-12 anim-rise d3">
+        <div class="mt-10 sm:mt-12 flex flex-col items-center anim-rise d3">
           <button
             type="button"
             class="btn btn-primary !py-3.5 !px-7 text-base sm:text-lg"
-            disabled
+            @click="startDesign"
           >
             <svg
               class="coin-icon"
@@ -148,7 +152,7 @@ const previewImage = '/images/original.jpg'
             Start · 1 coin
           </button>
 
-          <p class="mt-4 max-w-xl text-sm sm:text-base text-[hsl(var(--muted-foreground))] leading-relaxed">
+          <p class="mt-4 max-w-xl text-sm sm:text-base text-[hsl(var(--muted-foreground))] leading-relaxed text-center">
             AI results are illustrative only and may not match your real room exactly. Verify dimensions, materials, and safety before buying or renovating. One coin is used when generation starts.
           </p>
         </div>

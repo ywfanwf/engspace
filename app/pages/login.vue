@@ -13,7 +13,7 @@ useHead({
 <template>
   <main class="auth-page">
     <section class="legal-hero px-4 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-14 sm:pb-20">
-      <div class="mx-auto w-full max-w-md anim-rise">
+      <div class="mx-auto w-full max-w-md text-center anim-rise">
         <p class="text-base font-semibold tracking-[0.14em] uppercase text-[var(--brand)]">Account</p>
         <h1 class="mt-3 font-display text-[clamp(2.1rem,5vw,3rem)] leading-tight tracking-tight text-[var(--ink)]">
           Log in
@@ -22,7 +22,7 @@ useHead({
           Layout placeholder for signing in to GoGoSpace. Auth wiring comes later.
         </p>
 
-        <form class="mt-8 space-y-5" @submit.prevent>
+        <form class="mt-8 space-y-5 text-left" @submit.prevent>
           <label class="block">
             <span class="text-sm font-semibold text-[var(--ink)]">Email</span>
             <input

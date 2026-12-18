@@ -490,16 +490,16 @@ onBeforeUnmount(() => {
     </header>
 
     <section id="features" class="relative px-4 sm:px-8 lg:px-12 section-pad">
-      <div class="mx-auto max-w-6xl">
+      <div class="mx-auto max-w-6xl text-center">
         <p class="text-base font-semibold tracking-[0.14em] uppercase text-[var(--brand)]">Features</p>
-        <h2 class="mt-3 font-display text-[clamp(2.1rem,4.2vw,3.4rem)] leading-tight tracking-tight text-[var(--ink)] max-w-3xl">
+        <h2 class="mt-3 mx-auto font-display text-[clamp(2.1rem,4.2vw,3.4rem)] leading-tight tracking-tight text-[var(--ink)] max-w-3xl">
           Pick a style, reshape the whole room.
         </h2>
-        <p class="mt-5 max-w-2xl text-[1.25rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
+        <p class="mt-5 mx-auto max-w-2xl text-[1.25rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
           Keep your layout and lighting. Swap materials, furniture, and mood — watch the old room become the new one.
         </p>
 
-        <div class="mt-8 flex flex-wrap gap-2.5">
+        <div class="mt-8 flex flex-wrap justify-center gap-2.5">
           <button
             v-for="style in featureStyles"
             :key="style.name"
@@ -559,12 +559,12 @@ onBeforeUnmount(() => {
     <div class="section-rule mx-auto max-w-6xl" />
 
     <section id="testimonials" class="relative px-4 sm:px-8 lg:px-12 section-pad">
-      <div class="mx-auto max-w-6xl">
+      <div class="mx-auto max-w-6xl text-center">
         <p class="text-base font-semibold tracking-[0.14em] uppercase text-[var(--brand)]">Testimonials</p>
-        <h2 class="mt-3 font-display text-[clamp(2.1rem,4vw,3.1rem)] leading-tight tracking-tight text-[var(--ink)] max-w-2xl">
+        <h2 class="mt-3 mx-auto font-display text-[clamp(2.1rem,4vw,3.1rem)] leading-tight tracking-tight text-[var(--ink)] max-w-2xl">
           Loved by people redesigning their homes.
         </h2>
-        <p class="mt-4 max-w-xl text-[1.25rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
+        <p class="mt-4 mx-auto max-w-xl text-[1.25rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
           Real feedback from homeowners who turned ordinary rooms into spaces they love.
         </p>
 
@@ -583,7 +583,7 @@ onBeforeUnmount(() => {
               class="testimonial-card"
               :style="{ width: (100 / perView) + '%' }"
             >
-              <div class="testimonial-card-inner">
+              <div class="testimonial-card-inner text-left">
                 <p class="star-row" :aria-label="item.rating + ' out of 5 stars'">
                   <span v-for="n in 5" :key="n">{{ n <= item.rating ? '★' : '☆' }}</span>
                 </p>
@@ -616,17 +616,17 @@ onBeforeUnmount(() => {
     <div class="section-rule mx-auto max-w-6xl" />
 
     <section id="how" class="relative px-4 sm:px-8 lg:px-12 section-pad">
-      <div class="mx-auto max-w-6xl">
+      <div class="mx-auto max-w-6xl text-center">
         <p class="text-base font-semibold tracking-[0.14em] uppercase text-[var(--brand)]">How it works</p>
-        <h2 class="mt-3 font-display text-[clamp(2.1rem,4.2vw,3.4rem)] leading-tight tracking-tight text-[var(--ink)] max-w-2xl">
+        <h2 class="mt-3 mx-auto font-display text-[clamp(2.1rem,4.2vw,3.4rem)] leading-tight tracking-tight text-[var(--ink)] max-w-2xl">
           Three steps to a redesigned space.
         </h2>
-        <p class="mt-4 max-w-xl text-[1.25rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
+        <p class="mt-4 mx-auto max-w-xl text-[1.25rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
           From a phone photo to a polished interior proposal — no meetings, no moodboard chaos.
         </p>
 
         <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-          <article v-for="step in howSteps" :key="step.n" class="how-step">
+          <article v-for="step in howSteps" :key="step.n" class="how-step text-center">
             <div class="how-step-media overflow-hidden rounded-[calc(var(--radius)+4px)] aspect-[4/3] bg-[var(--mist)]">
               <img :src="step.image" :alt="step.title" class="h-full w-full object-cover" loading="lazy" />
             </div>
@@ -641,16 +641,16 @@ onBeforeUnmount(() => {
     <div class="section-rule mx-auto max-w-6xl" />
 
     <section id="compare" class="relative px-4 sm:px-8 lg:px-12 section-pad">
-      <div class="mx-auto max-w-6xl">
+      <div class="mx-auto max-w-6xl text-center">
         <p class="text-base font-semibold tracking-[0.14em] uppercase text-[var(--brand)]">Compare</p>
-        <h2 class="mt-3 font-display text-[clamp(2.1rem,4vw,3.1rem)] leading-tight tracking-tight text-[var(--ink)] max-w-xl">
+        <h2 class="mt-3 mx-auto font-display text-[clamp(2.1rem,4vw,3.1rem)] leading-tight tracking-tight text-[var(--ink)] max-w-xl">
           GoGoSpace vs. traditional interior design
         </h2>
-        <p class="mt-4 max-w-2xl text-[1.25rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
+        <p class="mt-4 mx-auto max-w-2xl text-[1.25rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
           See how AI-powered redesign stacks up against the classic studio process.
         </p>
 
-        <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 text-left">
           <div class="compare-panel compare-panel--pro">
             <div class="flex items-center gap-3 mb-6">
               <span class="inline-flex h-10 w-10 items-center justify-center rounded-md bg-[var(--brand)] text-white font-display font-700">G</span>
@@ -723,12 +723,12 @@ onBeforeUnmount(() => {
     <div class="section-rule mx-auto max-w-6xl" />
 
     <section id="latest" class="relative px-4 sm:px-8 lg:px-12 section-pad">
-      <div class="mx-auto max-w-6xl">
+      <div class="mx-auto max-w-6xl text-center">
         <p class="text-base font-semibold tracking-[0.14em] uppercase text-[var(--brand)]">Latest designs</p>
-        <h2 class="mt-3 font-display text-[clamp(2.1rem,4vw,3.1rem)] leading-tight tracking-tight text-[var(--ink)] max-w-2xl">
+        <h2 class="mt-3 mx-auto font-display text-[clamp(2.1rem,4vw,3.1rem)] leading-tight tracking-tight text-[var(--ink)] max-w-2xl">
           Fresh spaces from the GoGoSpace studio.
         </h2>
-        <p class="mt-4 max-w-xl text-[1.25rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
+        <p class="mt-4 mx-auto max-w-xl text-[1.25rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
           A mix of recent redesigns — living rooms, kitchens, bedrooms, and quiet corners.
         </p>
 

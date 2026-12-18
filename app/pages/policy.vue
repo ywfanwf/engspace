@@ -13,12 +13,12 @@ useHead({
 <template>
   <main class="legal-page">
     <header class="legal-hero px-4 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-8 sm:pb-10">
-      <div class="mx-auto max-w-3xl anim-rise">
+      <div class="mx-auto max-w-3xl text-center anim-rise">
         <p class="text-base font-semibold tracking-[0.14em] uppercase text-[var(--brand)]">Legal</p>
         <h1 class="mt-3 font-display text-[clamp(2.2rem,5vw,3.4rem)] leading-tight tracking-tight text-[var(--ink)]">
           Privacy Policy
         </h1>
-        <p class="mt-4 max-w-2xl text-[1.15rem] sm:text-[1.25rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
+        <p class="mt-4 mx-auto max-w-2xl text-[1.15rem] sm:text-[1.25rem] text-[hsl(var(--muted-foreground))] leading-relaxed">
           This policy explains what GoGoSpace collects, why we use it, and the choices available to you.
         </p>
         <p class="mt-5 text-sm sm:text-base text-[hsl(var(--muted-foreground))]">
