@@ -18,10 +18,16 @@ const progress = ref(0)
 const potential = ref(0)
 const scanPos = ref(0)
 const done = ref(false)
+const outlineReady = ref(false)
+const potentialTarget = 90 + Math.floor(Math.random() * 11)
+
+const outlineCanvas = ref<HTMLCanvasElement | null>(null)
 
 let raf: number | null = null
 let startTs = 0
 const duration = 5200
+
+const outlineClip = computed(() => `inset(0 0 ${Math.max(0, 100 - scanPos.value)}% 0)`)
 
 function tick(ts: number) {
   if (!startTs) startTs = ts
@@ -30,25 +36,117 @@ function tick(ts: number) {
 
   progress.value = Math.round(eased * 100)
   scanPos.value = eased * 100
-  potential.value = Math.round(eased * 74)
+  potential.value = Math.round(eased * potentialTarget)
 
   if (t < 1) {
     raf = requestAnimationFrame(tick)
   } else {
+    potential.value = potentialTarget
     done.value = true
   }
 }
 
-onMounted(() => {
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.decoding = 'async'
+    img.onload = () => resolve(img)
+    img.onerror = () => reject(new Error('Failed to load scan image'))
+    img.src = src
+  })
+}
+
+function extractEdges(source: HTMLImageElement, maxWidth = 480) {
+  const scale = Math.min(1, maxWidth / source.naturalWidth)
+  const width = Math.max(1, Math.round(source.naturalWidth * scale))
+  const height = Math.max(1, Math.round(source.naturalHeight * scale))
+
+  const input = document.createElement('canvas')
+  input.width = width
+  input.height = height
+  const ictx = input.getContext('2d', { willReadFrequently: true })
+  if (!ictx) return null
+
+  ictx.drawImage(source, 0, 0, width, height)
+  const { data } = ictx.getImageData(0, 0, width, height)
+
+  const gray = new Float32Array(width * height)
+  for (let i = 0, p = 0; i < data.length; i += 4, p += 1) {
+    gray[p] = data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114
+  }
+
+  const edges = new Uint8ClampedArray(width * height * 4)
+  // Keep only strong structural edges so the overlay stays light.
+  const threshold = 118
+
+  for (let y = 1; y < height - 1; y += 1) {
+    for (let x = 1; x < width - 1; x += 1) {
+      const i = y * width + x
+
+      const gx =
+        -gray[i - width - 1] +
+        gray[i - width + 1] +
+        -2 * gray[i - 1] +
+        2 * gray[i + 1] +
+        -gray[i + width - 1] +
+        gray[i + width + 1]
+
+      const gy =
+        -gray[i - width - 1] +
+        -2 * gray[i - width] +
+        -gray[i - width + 1] +
+        gray[i + width - 1] +
+        2 * gray[i + width] +
+        gray[i + width + 1]
+
+      const mag = Math.sqrt(gx * gx + gy * gy)
+      const o = i * 4
+
+      if (mag > threshold) {
+        const strength = Math.min(1, (mag - threshold) / 160)
+        edges[o] = 126
+        edges[o + 1] = 196
+        edges[o + 2] = 255
+        edges[o + 3] = Math.round(110 + strength * 120)
+      } else {
+        edges[o + 3] = 0
+      }
+    }
+  }
+
+  return { width, height, edges }
+}
+
+async function buildOutline() {
+  const canvas = outlineCanvas.value
+  if (!canvas) return
+
+  try {
+    const img = await loadImage(previewImage)
+    const result = extractEdges(img)
+    if (!result) return
+
+    canvas.width = result.width
+    canvas.height = result.height
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+
+    ctx.clearRect(0, 0, result.width, result.height)
+    ctx.putImageData(new ImageData(result.edges, result.width, result.height), 0, 0)
+    outlineReady.value = true
+  } catch {
+    outlineReady.value = false
+  }
+}
+
+onMounted(async () => {
+  await buildOutline()
   raf = requestAnimationFrame(tick)
 })
 
 onBeforeUnmount(() => {
   if (raf) cancelAnimationFrame(raf)
 })
-
-const progressLabel = computed(() => String(progress.value).padStart(3, '0') + '%')
-const outlineClip = computed(() => `inset(0 0 ${Math.max(0, 100 - scanPos.value)}% 0)`)
 </script>
 
 <template>
@@ -70,23 +168,13 @@ const outlineClip = computed(() => `inset(0 0 ${Math.max(0, 100 - scanPos.value)
               class="scan-photo"
             >
 
-            <div
-              class="scan-outline"
+            <canvas
+              ref="outlineCanvas"
+              class="scan-outline-canvas"
+              :class="{ 'is-ready': outlineReady }"
               :style="{ clipPath: outlineClip }"
               aria-hidden="true"
-            >
-              <img :src="previewImage" alt="" class="scan-photo">
-              <svg class="scan-outline-shapes" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-                <path d="M48 210 V118 H168 V210 Z" />
-                <path d="M176 210 V132 H248 V210 Z" />
-                <path d="M258 210 V96 H352 V210 Z" />
-                <path d="M72 118 V78 H146 V118" />
-                <path d="M188 132 V108 H236 V132" />
-                <circle cx="300" cy="78" r="18" />
-                <path d="M40 210 H360" />
-                <path d="M92 168 H138 M200 156 H230 M278 150 H330" />
-              </svg>
-            </div>
+            />
 
             <div
               class="scan-beam"
@@ -99,8 +187,6 @@ const outlineClip = computed(() => `inset(0 0 ${Math.max(0, 100 - scanPos.value)
             <span class="scan-corner scan-corner--bl" aria-hidden="true" />
             <span class="scan-corner scan-corner--br" aria-hidden="true" />
           </div>
-
-          <div class="scan-pct">{{ progressLabel }}</div>
         </div>
       </div>
 
