@@ -25,6 +25,7 @@ const outlineCanvas = ref<HTMLCanvasElement | null>(null)
 
 let raf: number | null = null
 let startTs = 0
+let unlockTimer: ReturnType<typeof setTimeout> | null = null
 const duration = 5200
 
 const outlineClip = computed(() => `inset(0 0 ${Math.max(0, 100 - scanPos.value)}% 0)`)
@@ -43,6 +44,9 @@ function tick(ts: number) {
   } else {
     potential.value = potentialTarget
     done.value = true
+    unlockTimer = setTimeout(() => {
+      navigateTo('/unlock')
+    }, 700)
   }
 }
 
@@ -146,6 +150,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   if (raf) cancelAnimationFrame(raf)
+  if (unlockTimer) clearTimeout(unlockTimer)
 })
 </script>
 
