@@ -14,6 +14,7 @@ NUXT_PUBLIC_SITE_URL=http://localhost:3000
 NUXT_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 NUXT_SUPABASE_ANON_KEY=your-anon-key
 NUXT_SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+NUXT_OPENROUTER_API_KEY=your-openrouter-api-key
 ```
 
 ## 2. Auth settings
@@ -29,6 +30,12 @@ NUXT_SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 3. Click **Run**.
 
 This creates `public.profiles`, RLS (users can read their own row), and a trigger that inserts a profile when a new auth user is created.
+
+Then paste and run [`migrations/002_projects.sql`](migrations/002_projects.sql).
+
+This creates `public.projects` (owner-only select), `deduct_credit` / `refund_credit` (service role only), and the private `project-images` storage bucket. Image reads/writes go through the Nuxt server; the browser receives time-limited signed URLs.
+
+Get an OpenRouter key from [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) and set `NUXT_OPENROUTER_API_KEY` in `.env`.
 
 ## 4. Seed the test account
 
@@ -55,3 +62,5 @@ npm run dev
 ```
 
 Log in at `/login` with the test account. You should land on `/dashboard` with 100 credits, and stay logged in after refresh.
+
+For generation, also set `NUXT_OPENROUTER_API_KEY`. After login, open **New Project**, upload a room photo, pick a style, and click **Start · 1 coin**. The scan animation stays up until the image is ready, then the result is stored privately under that account.

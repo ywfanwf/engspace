@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { PublicProject } from '~/utils/project'
+import { formatRelativeTime } from '~/utils/project'
+
 definePageMeta({
   layout: 'dashboard',
   middleware: 'auth',
@@ -14,44 +17,24 @@ useHead({
   ],
 })
 
-const projects = [
-  {
-    id: 1,
-    title: 'Living room · Japandi',
-    updated: '2 days ago',
-    image: '/images/minimalist.avif',
-  },
-  {
-    id: 2,
-    title: 'Home office · Modern',
-    updated: '5 days ago',
-    image: '/images/original.jpg',
-  },
-  {
-    id: 3,
-    title: 'Bedroom · Scandinavian',
-    updated: '1 week ago',
-    image: '/images/howtouse2.avif',
-  },
-  {
-    id: 4,
-    title: 'Kitchen sketch · Cozy',
-    updated: '2 weeks ago',
-    image: '/images/howtouse1.avif',
-  },
-  {
-    id: 5,
-    title: 'Entryway · Declutter',
-    updated: '3 weeks ago',
-    image: '/images/howtouse3.avif',
-  },
-  {
-    id: 6,
-    title: 'Studio · Industrial',
-    updated: '1 month ago',
-    image: '/images/minimalist.avif',
-  },
-]
+const { data: projects, pending, error } = await useFetch<PublicProject[]>('/api/projects', {
+  default: () => [],
+})
+
+function projectTitle(project: PublicProject) {
+  return project.style || 'New space'
+}
+
+function projectImage(project: PublicProject) {
+  return project.resultUrl || project.sourceUrl || '/images/original.jpg'
+}
+
+function statusLabel(project: PublicProject) {
+  if (project.status === 'generating') return 'Generating'
+  if (project.status === 'failed') return 'Failed'
+  if (project.status === 'uploaded') return 'Ready to generate'
+  return `Updated ${formatRelativeTime(project.updatedAt)}`
+}
 </script>
 
 <template>
@@ -64,20 +47,36 @@ const projects = [
       </p>
     </header>
 
-    <div class="dashboard-projects">
-      <article
+    <p v-if="error" class="dashboard-alert" role="alert">
+      Could not load your projects.
+    </p>
+
+    <div v-else-if="pending && !projects?.length" class="dashboard-empty">
+      <p>Loading your projects…</p>
+    </div>
+
+    <div v-else-if="!projects?.length" class="dashboard-empty">
+      <p>No redesigns yet. Upload a space photo to start.</p>
+      <NuxtLink to="/dashboard/new" class="btn btn-primary mt-5">
+        New project
+      </NuxtLink>
+    </div>
+
+    <div v-else class="dashboard-projects">
+      <NuxtLink
         v-for="project in projects"
         :key="project.id"
+        :to="`/dashboard/projects/${project.id}`"
         class="dashboard-project"
       >
         <div class="dashboard-project-media">
-          <img :src="project.image" :alt="project.title" loading="lazy">
+          <img :src="projectImage(project)" :alt="projectTitle(project)" loading="lazy">
         </div>
         <div class="dashboard-project-body">
-          <h2 class="dashboard-project-title">{{ project.title }}</h2>
-          <p class="dashboard-project-meta">Updated {{ project.updated }}</p>
+          <h2 class="dashboard-project-title">{{ projectTitle(project) }}</h2>
+          <p class="dashboard-project-meta">{{ statusLabel(project) }}</p>
         </div>
-      </article>
+      </NuxtLink>
     </div>
   </main>
 </template>

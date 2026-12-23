@@ -11,7 +11,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Auth + credits use a Nuxt BFF over Supabase. Full dashboard steps, migration, and test-user seed: [`supabase/SETUP.md`](supabase/SETUP.md).
+Auth, credits, and private project images use a Nuxt BFF over Supabase. Generation calls OpenRouter (`x-ai/grok-imagine-image-2.0`). Full dashboard steps, migrations, and test-user seed: [`supabase/SETUP.md`](supabase/SETUP.md).
 
 ## Structure
 

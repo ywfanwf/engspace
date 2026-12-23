@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const { register, triggerUpload } = useUploadAction()
 const { scrollToSection } = useSectionNav()
+const { loggedIn } = useAuth()
+const { setPendingFile } = usePendingUpload()
 const route = useRoute()
 
 const heroUploadedName = ref('')
@@ -346,6 +348,11 @@ async function onHeroFile(e: Event) {
   const file = input.files?.[0]
   if (!file) return
   heroUploadedName.value = file.name
+  if (loggedIn.value) {
+    setPendingFile(file)
+    await navigateTo('/dashboard/new')
+    return
+  }
   await navigateTo('/design')
 }
 

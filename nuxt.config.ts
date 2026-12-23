@@ -9,9 +9,14 @@ export default defineNuxtConfig({
     supabaseUrl: '',
     supabaseAnonKey: '',
     supabaseServiceRoleKey: '',
+    openrouterApiKey: '',
     public: {
       siteUrl: 'http://localhost:3000',
     },
+  },
+
+  nitro: {
+    maxRequestBodySize: '12mb',
   },
 
   app: {

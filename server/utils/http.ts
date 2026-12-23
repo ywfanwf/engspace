@@ -12,6 +12,27 @@ export function unauthorized(message = 'Unauthorized') {
   })
 }
 
+export function paymentRequired(message = 'Not enough credits') {
+  return createError({
+    statusCode: 402,
+    statusMessage: message,
+  })
+}
+
+export function notFound(message = 'Not found') {
+  return createError({
+    statusCode: 404,
+    statusMessage: message,
+  })
+}
+
+export function conflict(message: string) {
+  return createError({
+    statusCode: 409,
+    statusMessage: message,
+  })
+}
+
 export function toPublicUser(user: { id: string; email?: string | null }) {
   return {
     id: user.id,
