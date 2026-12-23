@@ -6,6 +6,7 @@ export default defineNuxtConfig({
   modules: ['@nuxtjs/tailwindcss'],
 
   runtimeConfig: {
+    appEnv: '',
     supabaseUrl: '',
     supabaseAnonKey: '',
     supabaseServiceRoleKey: '',

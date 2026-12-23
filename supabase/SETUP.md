@@ -10,6 +10,7 @@
 3. Copy `.env.example` to `.env` and fill in:
 
 ```bash
+NUXT_APP_ENV=test
 NUXT_PUBLIC_SITE_URL=http://localhost:3000
 NUXT_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 NUXT_SUPABASE_ANON_KEY=your-anon-key

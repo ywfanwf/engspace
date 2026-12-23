@@ -37,6 +37,7 @@ async function runGenerationJob(input: {
       instruction: null,
     })
   } catch (error) {
+    logApiError('generate', error, { projectId: input.projectId })
     const message =
       error && typeof error === 'object' && 'statusMessage' in error
         ? String((error as { statusMessage?: string }).statusMessage)

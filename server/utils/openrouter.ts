@@ -38,7 +38,13 @@ export async function generateRestyleImage(input: {
     ? promptForRefine(input.style, instruction)
     : promptForStyle(input.style)
 
-  const response = await fetch(OPENROUTER_IMAGES_URL, {
+  logApiCall('openrouter', {
+    model: MODEL,
+    aspectRatio: input.aspectRatio,
+    refine: Boolean(instruction),
+  })
+
+  const response = await loggedFetch('openrouter', OPENROUTER_IMAGES_URL, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -66,6 +72,10 @@ export async function generateRestyleImage(input: {
   const payload = (await response.json()) as OpenRouterImageResponse
 
   if (!response.ok) {
+    logApiError('openrouter', payload.error?.message || 'Image generation failed', {
+      status: response.status,
+      code: payload.error?.code,
+    })
     throw createError({
       statusCode: 502,
       statusMessage: payload.error?.message || 'Image generation failed',
@@ -88,7 +98,9 @@ export async function generateRestyleImage(input: {
   }
 
   if (image.url) {
-    const download = await fetch(image.url, { signal: AbortSignal.timeout(60_000) })
+    const download = await loggedFetch('openrouter-download', image.url, {
+      signal: AbortSignal.timeout(60_000),
+    })
     if (!download.ok) {
       throw createError({
         statusCode: 502,

@@ -47,6 +47,7 @@ async function runRefineJob(input: {
       instruction: input.instruction,
     })
   } catch (error) {
+    logApiError('refine', error, { projectId: input.projectId })
     const message =
       error && typeof error === 'object' && 'statusMessage' in error
         ? String((error as { statusMessage?: string }).statusMessage)

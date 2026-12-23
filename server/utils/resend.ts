@@ -30,7 +30,9 @@ export async function sendResendEmail(input: {
 }) {
   const { apiKey, from } = requireResendConfig()
 
-  const response = await fetch(RESEND_EMAILS_URL, {
+  logApiCall('resend', { to: input.to, subject: input.subject, from })
+
+  const response = await loggedFetch('resend', RESEND_EMAILS_URL, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -55,6 +57,7 @@ export async function sendResendEmail(input: {
       // Keep the generic message if Resend did not return JSON.
     }
 
+    logApiError('resend', message, { status: response.status, to: input.to })
     throw createError({
       statusCode: 502,
       statusMessage: message,

@@ -16,9 +16,14 @@ function requireConfig() {
   return { url, anonKey, serviceRoleKey }
 }
 
+function supabaseFetch(input: RequestInfo | URL, init?: RequestInit) {
+  return loggedFetch('supabase', input, init)
+}
+
 export function useAnonClient(): SupabaseClient {
   const { url, anonKey } = requireConfig()
   return createClient(url, anonKey, {
+    global: { fetch: supabaseFetch },
     auth: {
       autoRefreshToken: false,
       persistSession: false,
@@ -29,6 +34,7 @@ export function useAnonClient(): SupabaseClient {
 export function useServiceClient(): SupabaseClient {
   const { url, serviceRoleKey } = requireConfig()
   return createClient(url, serviceRoleKey, {
+    global: { fetch: supabaseFetch },
     auth: {
       autoRefreshToken: false,
       persistSession: false,
@@ -40,6 +46,7 @@ export function useUserClient(accessToken: string): SupabaseClient {
   const { url, anonKey } = requireConfig()
   return createClient(url, anonKey, {
     global: {
+      fetch: supabaseFetch,
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },

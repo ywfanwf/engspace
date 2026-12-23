@@ -8,6 +8,7 @@ Nuxt app for the GoGoSpace AI interior design marketing site.
 npm install
 cp .env.example .env
 # Fill Supabase keys — see supabase/SETUP.md
+# Keep NUXT_APP_ENV=test to log backend API calls and errors
 npm run dev
 ```
 
