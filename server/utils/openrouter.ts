@@ -1,4 +1,4 @@
-import { promptForStyle, type DesignStyleName } from '#shared/design-styles'
+import { promptForRefine, promptForStyle, type DesignStyleName } from '#shared/design-styles'
 
 const OPENROUTER_IMAGES_URL = 'https://openrouter.ai/api/v1/images'
 const MODEL = 'x-ai/grok-imagine-image-2.0'
@@ -29,9 +29,14 @@ export async function generateRestyleImage(input: {
   style: DesignStyleName
   aspectRatio: string
   sourceDataUrl: string
+  instruction?: string
 }): Promise<{ bytes: Buffer; mediaType: string }> {
   const apiKey = requireOpenRouterKey()
   const siteUrl = useRuntimeConfig().public.siteUrl || 'http://localhost:3000'
+  const instruction = input.instruction?.trim()
+  const prompt = instruction
+    ? promptForRefine(input.style, instruction)
+    : promptForStyle(input.style)
 
   const response = await fetch(OPENROUTER_IMAGES_URL, {
     method: 'POST',
@@ -43,7 +48,7 @@ export async function generateRestyleImage(input: {
     },
     body: JSON.stringify({
       model: MODEL,
-      prompt: promptForStyle(input.style),
+      prompt,
       n: 1,
       resolution: '1K',
       aspect_ratio: input.aspectRatio,

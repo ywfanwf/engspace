@@ -35,6 +35,10 @@ Then paste and run [`migrations/002_projects.sql`](migrations/002_projects.sql).
 
 This creates `public.projects` (owner-only select), `deduct_credit` / `refund_credit` (service role only), and the private `project-images` storage bucket. Image reads/writes go through the Nuxt server; the browser receives time-limited signed URLs.
 
+Then paste and run [`migrations/003_project_results.sql`](migrations/003_project_results.sql).
+
+This creates `public.project_results` so each generate and refine keeps a versioned image instead of overwriting the previous one.
+
 Get an OpenRouter key from [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) and set `NUXT_OPENROUTER_API_KEY` in `.env`.
 
 ## 4. Seed the test account
@@ -63,4 +67,4 @@ npm run dev
 
 Log in at `/login` with the test account. You should land on `/dashboard` with 100 credits, and stay logged in after refresh.
 
-For generation, also set `NUXT_OPENROUTER_API_KEY`. After login, open **New Project**, upload a room photo, pick a style, and click **Start · 1 coin**. The scan animation stays up until the image is ready, then the result is stored privately under that account.
+For generation, also set `NUXT_OPENROUTER_API_KEY`. After login, open **New Project**, upload a room photo, pick a style, and click **Start · 1 coin**. The scan animation stays up until the image is ready, then the result is stored privately under that account. On the project page, type a follow-up instruction and click **Refine · 1 coin** to fine-tune the result (blocked if you have no credits).

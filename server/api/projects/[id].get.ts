@@ -12,5 +12,5 @@ export default defineEventHandler(async (event) => {
     throw notFound('Project not found')
   }
 
-  return await toPublicProject(project)
+  return await toPublicProject(project, { includeHistory: true })
 })

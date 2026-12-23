@@ -1,36 +1,17 @@
 import { isDesignStyle, type DesignStyleName } from '#shared/design-styles'
 import { generateRestyleImage } from '../../../utils/openrouter'
 import {
-  PROJECT_IMAGES_BUCKET,
   deductCredit,
+  downloadStorageDataUrl,
   fetchProject,
-  mimeFromPath,
   refundCredit,
-  resultExtension,
+  storeGeneratedResult,
   toPublicProject,
   updateProject,
 } from '../../../utils/projects'
 
 type GenerateBody = {
   style?: string
-}
-
-async function downloadSourceDataUrl(sourcePath: string) {
-  const supabase = useServiceClient()
-  const { data, error } = await supabase.storage
-    .from(PROJECT_IMAGES_BUCKET)
-    .download(sourcePath)
-
-  if (error || !data) {
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'Failed to load source image',
-    })
-  }
-
-  const buffer = Buffer.from(await data.arrayBuffer())
-  const mime = mimeFromPath(sourcePath)
-  return `data:${mime};base64,${buffer.toString('base64')}`
 }
 
 async function runGenerationJob(input: {
@@ -41,31 +22,19 @@ async function runGenerationJob(input: {
   sourcePath: string
 }) {
   try {
-    const sourceDataUrl = await downloadSourceDataUrl(input.sourcePath)
+    const sourceDataUrl = await downloadStorageDataUrl(input.sourcePath)
     const generated = await generateRestyleImage({
       style: input.style,
       aspectRatio: input.aspectRatio,
       sourceDataUrl,
     })
 
-    const ext = resultExtension(generated.mediaType)
-    const resultPath = `${input.userId}/${input.projectId}/result.${ext}`
-    const supabase = useServiceClient()
-    const { error: uploadError } = await supabase.storage
-      .from(PROJECT_IMAGES_BUCKET)
-      .upload(resultPath, generated.bytes, {
-        contentType: generated.mediaType || 'image/png',
-        upsert: true,
-      })
-
-    if (uploadError) {
-      throw new Error('Failed to store generated image')
-    }
-
-    await updateProject(input.projectId, {
-      status: 'completed',
-      result_path: resultPath,
-      error_message: null,
+    await storeGeneratedResult({
+      userId: input.userId,
+      projectId: input.projectId,
+      bytes: generated.bytes,
+      mediaType: generated.mediaType,
+      instruction: null,
     })
   } catch (error) {
     const message =

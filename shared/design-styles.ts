@@ -48,3 +48,7 @@ export function isDesignStyle(value: string): value is DesignStyleName {
 export function promptForStyle(style: DesignStyleName) {
   return DESIGN_STYLE_PROMPTS[style]
 }
+
+export function promptForRefine(style: DesignStyleName, instruction: string) {
+  return `${promptForStyle(style)} Apply this additional user instruction to the provided interior photograph. Keep the same room layout, camera angle, and overall ${style} style unless the instruction explicitly changes a detail: ${instruction}`
+}

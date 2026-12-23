@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { DesignStyleName } from '#shared/design-styles'
 import { DESIGN_STYLE_NAMES, isDesignStyle } from '#shared/design-styles'
-import type { PublicProject } from '~/utils/project'
+import type { PublicProject, PublicResultVersion } from '~/utils/project'
 import { downloadImage } from '~/utils/download'
 
 definePageMeta({
@@ -15,12 +15,40 @@ const { profile, fetchMe } = useAuth()
 const projectId = computed(() => String(route.params.id))
 const credits = computed(() => profile.value?.credits ?? 0)
 const selectedStyle = ref<DesignStyleName>(DESIGN_STYLE_NAMES[0])
+const instruction = ref('')
+const selectedResultId = ref<string | null>(null)
 const starting = ref(false)
 const jobComplete = ref(false)
 const errorMessage = ref('')
+const maxInstruction = 600
+const instructionText = computed(() => instruction.value.replace(/\s+/g, ' ').trim())
 
 const { data: project, refresh, error, pending } = await useFetch<PublicProject>(
   () => `/api/projects/${projectId.value}`,
+)
+
+const history = computed(() => project.value?.results?.filter((item) => item.url) ?? [])
+const selectedResult = computed<PublicResultVersion | null>(() => {
+  return history.value.find((item) => item.id === selectedResultId.value) || history.value.at(-1) || null
+})
+const heroUrl = computed(() => selectedResult.value?.url || project.value?.resultUrl || '')
+const canRefine = computed(
+  () => credits.value >= 1 && instructionText.value.length > 0 && !starting.value && !!selectedResult.value,
+)
+
+function selectLatestResult() {
+  const latest = history.value.at(-1)
+  selectedResultId.value = latest?.id ?? null
+}
+
+watch(
+  history,
+  () => {
+    if (!selectedResultId.value || !history.value.some((item) => item.id === selectedResultId.value)) {
+      selectLatestResult()
+    }
+  },
+  { immediate: true },
 )
 
 useHead({
@@ -53,6 +81,10 @@ async function pollIfGenerating() {
       await fetchMe()
     } else if (project.value?.status === 'completed') {
       jobComplete.value = true
+      selectLatestResult()
+      if (project.value.errorMessage) {
+        errorMessage.value = `${project.value.errorMessage}. Your credit was returned.`
+      }
     }
   }, 2000)
 }
@@ -77,6 +109,32 @@ function fetchErrorMessage(caught: unknown, fallback: string) {
   }
   if (err?.statusCode === 402) return 'Not enough credits'
   return err?.data?.statusMessage || err?.data?.message || err?.statusMessage || fallback
+}
+
+async function startRefine() {
+  if (!project.value || !canRefine.value) return
+  errorMessage.value = ''
+  starting.value = true
+  jobComplete.value = false
+
+  try {
+    await $fetch(`/api/projects/${project.value.id}/refine`, {
+      method: 'POST',
+      body: {
+        instruction: instructionText.value,
+        fromResultId: selectedResultId.value,
+      },
+    })
+    instruction.value = ''
+    await fetchMe()
+    await refresh()
+    void pollIfGenerating()
+  } catch (caught: unknown) {
+    errorMessage.value = fetchErrorMessage(caught, 'Could not start refinement')
+    await fetchMe()
+  } finally {
+    starting.value = false
+  }
 }
 
 async function startGenerate() {
@@ -118,10 +176,12 @@ async function downloadOriginal() {
 }
 
 async function downloadResult() {
-  if (!project.value?.resultUrl) return
-  const style = (project.value.style || 'design').toLowerCase().replace(/\s+/g, '-')
-  const ext = fileExt(project.value.resultUrl, 'png')
-  await downloadImage(project.value.resultUrl, `gogospace-${style}.${ext}`)
+  if (!heroUrl.value) return
+  const style = (project.value?.style || 'design').toLowerCase().replace(/\s+/g, '-')
+  const ext = fileExt(heroUrl.value, 'png')
+  const version = history.value.findIndex((item) => item.id === selectedResult.value?.id) + 1
+  const suffix = version > 0 ? `-v${version}` : ''
+  await downloadImage(heroUrl.value, `gogospace-${style}${suffix}.${ext}`)
 }
 
 onBeforeUnmount(() => {
@@ -140,7 +200,7 @@ onBeforeUnmount(() => {
         <p class="dashboard-page-desc">
           {{
             project?.status === 'completed'
-              ? 'Your redesign is ready. Click an image to download it.'
+              ? 'Your redesign is ready. Click an image to download it, browse earlier versions, or refine for 1 credit.'
               : 'Pick a style and start a redesign for 1 credit.'
           }}
         </p>
@@ -170,22 +230,75 @@ onBeforeUnmount(() => {
 
     <DesignGeneration
       v-else-if="project?.status === 'generating'"
-      :image-src="project.sourceUrl || ''"
+      :image-src="heroUrl || project.resultUrl || project.sourceUrl || ''"
       :selected-style="selectedStyle"
       :aspect-ratio="project.aspectRatio"
       :done="jobComplete"
       @complete="onGenerateComplete"
     />
 
-    <button
-      v-else-if="project?.status === 'completed' && project.resultUrl"
-      type="button"
-      class="dashboard-result-hero"
-      title="Download redesign"
-      @click="downloadResult"
-    >
-      <img :src="project.resultUrl" :alt="`${project.style || 'Generated'} redesign`">
-    </button>
+    <div v-else-if="project?.status === 'completed' && heroUrl">
+      <button
+        type="button"
+        class="dashboard-result-hero"
+        title="Download redesign"
+        @click="downloadResult"
+      >
+        <img :src="heroUrl" :alt="`${project.style || 'Generated'} redesign`">
+      </button>
+
+      <div v-if="history.length > 1" class="dashboard-history">
+        <p class="dashboard-refine-label">Version history</p>
+        <div class="dashboard-history-row">
+          <button
+            v-for="(item, index) in history"
+            :key="item.id"
+            type="button"
+            class="dashboard-history-thumb"
+            :class="{ 'is-active': item.id === selectedResult?.id }"
+            :title="item.instruction || `Version ${index + 1}`"
+            @click="selectedResultId = item.id"
+          >
+            <img :src="item.url!" :alt="`Version ${index + 1}`">
+            <span class="dashboard-history-index">{{ index + 1 }}</span>
+          </button>
+        </div>
+        <p v-if="selectedResult?.instruction" class="dashboard-history-note">
+          {{ selectedResult.instruction }}
+        </p>
+      </div>
+
+      <form class="dashboard-refine" @submit.prevent="startRefine">
+        <label class="dashboard-refine-label" for="refine-instruction">
+          Fine-tune this design
+        </label>
+        <textarea
+          id="refine-instruction"
+          v-model="instruction"
+          class="auth-field dashboard-refine-field"
+          rows="4"
+          :maxlength="maxInstruction"
+          :disabled="starting || credits < 1"
+          placeholder="e.g. Make the sofa forest green and add a plant by the window"
+        />
+        <div class="dashboard-refine-row">
+          <button
+            type="submit"
+            class="btn btn-primary dashboard-refine-submit"
+            :disabled="!canRefine"
+          >
+            {{ starting ? 'Starting…' : 'Refine · 1 coin' }}
+          </button>
+          <p v-if="credits < 1" class="dashboard-refine-hint">
+            You need 1 credit to refine.
+            <NuxtLink to="/dashboard/payments">Get credits</NuxtLink>
+          </p>
+          <p v-else class="dashboard-refine-hint">
+            One credit is used when refinement starts.
+          </p>
+        </div>
+      </form>
+    </div>
 
     <div v-else-if="project">
       <p v-if="project.status === 'failed'" class="dashboard-alert" role="alert">

@@ -1,5 +1,12 @@
 export type ProjectStatus = 'uploaded' | 'generating' | 'completed' | 'failed'
 
+export type PublicResultVersion = {
+  id: string
+  url: string | null
+  instruction: string | null
+  createdAt: string
+}
+
 export type PublicProject = {
   id: string
   style: string | null
@@ -9,6 +16,7 @@ export type PublicProject = {
   sourceHeight: number
   sourceUrl: string | null
   resultUrl: string | null
+  results?: PublicResultVersion[]
   errorMessage: string | null
   createdAt: string
   updatedAt: string
