@@ -97,6 +97,21 @@ export function useAuth() {
     }
   }
 
+  async function changePassword(currentPassword: string, newPassword: string) {
+    pending.value = true
+    try {
+      const data = await $fetch<AuthPayload>('/api/auth/change-password', {
+        method: 'POST',
+        body: { currentPassword, newPassword },
+      })
+      applySession(data)
+      ready.value = true
+      return data
+    } finally {
+      pending.value = false
+    }
+  }
+
   return {
     user,
     profile,
@@ -108,5 +123,6 @@ export function useAuth() {
     logout,
     requestPasswordReset,
     resetPassword,
+    changePassword,
   }
 }
