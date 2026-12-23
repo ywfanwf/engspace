@@ -10,6 +10,8 @@ export default defineNuxtConfig({
     supabaseAnonKey: '',
     supabaseServiceRoleKey: '',
     openrouterApiKey: '',
+    resendApiKey: '',
+    resendFrom: 'GoGoSpace <beth.t@example.com>',
     public: {
       siteUrl: 'http://localhost:3000',
     },

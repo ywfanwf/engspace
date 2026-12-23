@@ -70,6 +70,33 @@ export function useAuth() {
     }
   }
 
+  async function requestPasswordReset(email: string) {
+    pending.value = true
+    try {
+      return await $fetch<{ ok: boolean; message: string }>('/api/auth/forgot-password', {
+        method: 'POST',
+        body: { email },
+      })
+    } finally {
+      pending.value = false
+    }
+  }
+
+  async function resetPassword(tokenHash: string, password: string) {
+    pending.value = true
+    try {
+      const data = await $fetch<AuthPayload>('/api/auth/reset-password', {
+        method: 'POST',
+        body: { tokenHash, password },
+      })
+      applySession(data)
+      ready.value = true
+      return data
+    } finally {
+      pending.value = false
+    }
+  }
+
   return {
     user,
     profile,
@@ -79,5 +106,7 @@ export function useAuth() {
     fetchMe,
     login,
     logout,
+    requestPasswordReset,
+    resetPassword,
   }
 }

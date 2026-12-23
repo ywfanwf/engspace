@@ -1,4 +1,8 @@
 <script setup lang="ts">
+definePageMeta({
+  middleware: 'guest',
+})
+
 const { register, triggerUpload } = useUploadAction()
 const { scrollToSection } = useSectionNav()
 const { loggedIn } = useAuth()

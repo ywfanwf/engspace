@@ -15,6 +15,8 @@ NUXT_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 NUXT_SUPABASE_ANON_KEY=your-anon-key
 NUXT_SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 NUXT_OPENROUTER_API_KEY=your-openrouter-api-key
+NUXT_RESEND_API_KEY=your-resend-api-key
+NUXT_RESEND_FROM=GoGoSpace <beth.t@example.com>
 ```
 
 ## 2. Auth settings
@@ -22,6 +24,7 @@ NUXT_OPENROUTER_API_KEY=your-openrouter-api-key
 1. **Authentication → Providers → Email** — enable Email.
 2. For local/dev seeding, turn **off** “Confirm email” (or leave it on and confirm the user manually after seeding).
 3. **Authentication → URL Configuration** — set Site URL to `http://localhost:3000` (add production URL later).
+4. Password reset emails are sent by the Nuxt server through [Resend](https://resend.com). Create an API key and set `NUXT_RESEND_API_KEY`. For local testing you can send from `GoGoSpace <beth.t@example.com>`; production should use a verified domain in `NUXT_RESEND_FROM`.
 
 ## 3. Run the migration
 

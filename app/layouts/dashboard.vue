@@ -25,7 +25,7 @@ async function onSignOut() {
   <div class="dashboard-shell">
     <aside class="dashboard-sidebar">
       <div class="dashboard-sidebar-top">
-        <NuxtLink to="/" class="brand-mark dashboard-brand">
+        <NuxtLink to="/dashboard" class="brand-mark dashboard-brand">
           <img src="/images/logo.avif" alt="GoGoSpace logo" />
           <span class="brand-word"><span class="gogo">GoGo</span><span class="space">Space</span></span>
         </NuxtLink>
