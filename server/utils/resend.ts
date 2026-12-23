@@ -103,3 +103,91 @@ export function passwordResetEmail(resetUrl: string) {
     `,
   }
 }
+
+export function paymentSuccessBuyerEmail(input: {
+  packTitle: string
+  credits: number
+  amountLabel: string
+  nextStep: 'login' | 'create-account' | 'dashboard'
+}) {
+  const packTitle = escapeHtml(input.packTitle)
+  const amountLabel = escapeHtml(input.amountLabel)
+  const creditsLabel = input.credits === 1 ? '1 credit' : `${input.credits} credits`
+  const nextStepText =
+    input.nextStep === 'login'
+      ? 'Log in with this email to use your credits.'
+      : input.nextStep === 'create-account'
+        ? 'Return to GoGoSpace and choose a password to create your account with this email.'
+        : 'Your credits are ready in your GoGoSpace dashboard.'
+
+  return {
+    subject: 'Your GoGoSpace payment was successful',
+    text: [
+      'Your GoGoSpace payment was successful',
+      '',
+      `Pack: ${input.packTitle}`,
+      `Credits: ${creditsLabel}`,
+      `Amount: ${input.amountLabel}`,
+      '',
+      nextStepText,
+    ].join('\n'),
+    html: `
+      <div style="font-family:Figtree,Arial,sans-serif;line-height:1.6;color:#1b2430;max-width:520px;margin:0 auto;padding:24px;">
+        <p style="margin:0 0 8px;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#044db4;font-weight:700;">GoGoSpace</p>
+        <h1 style="margin:0 0 12px;font-size:28px;line-height:1.2;">Payment successful</h1>
+        <p style="margin:0 0 20px;color:#5b6573;">Thanks for your purchase. Here is a summary of this payment.</p>
+        <p style="margin:0 0 8px;"><strong>Pack:</strong> ${packTitle}</p>
+        <p style="margin:0 0 8px;"><strong>Credits:</strong> ${escapeHtml(creditsLabel)}</p>
+        <p style="margin:0 0 20px;"><strong>Amount:</strong> ${amountLabel}</p>
+        <p style="margin:0;color:#5b6573;">${escapeHtml(nextStepText)}</p>
+      </div>
+    `,
+  }
+}
+
+export function paymentSuccessOwnerEmail(input: {
+  buyerEmail: string
+  packTitle: string
+  credits: number
+  amountLabel: string
+  sessionId: string
+  accountStatus: 'existing' | 'pending-account' | 'dashboard'
+}) {
+  const buyerEmail = escapeHtml(input.buyerEmail)
+  const packTitle = escapeHtml(input.packTitle)
+  const amountLabel = escapeHtml(input.amountLabel)
+  const sessionId = escapeHtml(input.sessionId)
+  const creditsLabel = input.credits === 1 ? '1 credit' : `${input.credits} credits`
+  const accountStatus =
+    input.accountStatus === 'existing'
+      ? 'Existing account — credits added'
+      : input.accountStatus === 'dashboard'
+        ? 'Dashboard top-up — credits added'
+        : 'New buyer — waiting for account password'
+
+  return {
+    subject: `GoGoSpace payment: ${input.amountLabel} from ${input.buyerEmail}`,
+    text: [
+      'A GoGoSpace payment succeeded.',
+      '',
+      `Buyer: ${input.buyerEmail}`,
+      `Pack: ${input.packTitle}`,
+      `Credits: ${creditsLabel}`,
+      `Amount: ${input.amountLabel}`,
+      `Stripe session: ${input.sessionId}`,
+      `Account: ${accountStatus}`,
+    ].join('\n'),
+    html: `
+      <div style="font-family:Figtree,Arial,sans-serif;line-height:1.6;color:#1b2430;max-width:520px;margin:0 auto;padding:24px;">
+        <p style="margin:0 0 8px;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#044db4;font-weight:700;">GoGoSpace</p>
+        <h1 style="margin:0 0 12px;font-size:28px;line-height:1.2;">Payment received</h1>
+        <p style="margin:0 0 8px;"><strong>Buyer:</strong> ${buyerEmail}</p>
+        <p style="margin:0 0 8px;"><strong>Pack:</strong> ${packTitle}</p>
+        <p style="margin:0 0 8px;"><strong>Credits:</strong> ${escapeHtml(creditsLabel)}</p>
+        <p style="margin:0 0 8px;"><strong>Amount:</strong> ${amountLabel}</p>
+        <p style="margin:0 0 8px;"><strong>Stripe session:</strong> ${sessionId}</p>
+        <p style="margin:0;"><strong>Account:</strong> ${escapeHtml(accountStatus)}</p>
+      </div>
+    `,
+  }
+}

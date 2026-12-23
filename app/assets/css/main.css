@@ -1283,6 +1283,23 @@ footer a:hover {
   gap: 0.55rem;
 }
 
+.unlock-status,
+.unlock-error {
+  width: 100%;
+  margin: 1rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.unlock-status {
+  color: var(--brand);
+}
+
+.unlock-error {
+  color: #dc2626;
+}
+
 .unlock-secure p {
   margin: 0;
   font-size: 0.82rem;
@@ -1664,6 +1681,90 @@ footer a:hover {
   background: #fff;
 }
 
+.dashboard-settings-card-stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.dashboard-payments-banner {
+  margin: 1.1rem 0 0;
+  max-width: 52rem;
+}
+
+.dashboard-credit-plans {
+  margin-top: 0.35rem;
+}
+
+.dashboard-buy-btn {
+  align-self: flex-start;
+  padding: 0.8rem 1.2rem;
+  font-size: 0.95rem;
+}
+
+.dashboard-history-empty {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.5;
+}
+
+.dashboard-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dashboard-history-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.dashboard-history-row:first-child {
+  border-top: 0;
+  padding-top: 0.2rem;
+}
+
+.dashboard-history-title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.dashboard-history-meta {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.dashboard-history-side {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.dashboard-history-amount {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.dashboard-history-side a {
+  display: inline-block;
+  margin-top: 0.2rem;
+  color: var(--brand);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dashboard-history-side a:hover {
+  color: var(--brand-hover);
+}
+
 .dashboard-settings-copy h2 {
   margin: 0;
   font-size: 1.05rem;
@@ -1801,8 +1902,17 @@ footer a:hover {
     align-items: stretch;
   }
 
-  .dashboard-settings-btn {
+  .dashboard-settings-btn,
+  .dashboard-buy-btn {
     width: 100%;
+  }
+
+  .dashboard-history-row {
+    flex-direction: column;
+  }
+
+  .dashboard-history-side {
+    text-align: left;
   }
 }
 

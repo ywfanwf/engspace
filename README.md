@@ -12,7 +12,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Auth, credits, and private project images use a Nuxt BFF over Supabase. Password reset emails go out through Resend. Generation calls OpenRouter (`x-ai/grok-imagine-image-2.0`). Full dashboard steps, migrations, and test-user seed: [`supabase/SETUP.md`](supabase/SETUP.md).
+Auth, credits, and private project images use a Nuxt BFF over Supabase. Password reset and payment emails go out through Resend. Credit packs are sold with Stripe Checkout. Generation calls OpenRouter (`x-ai/grok-imagine-image-2.0`). Full dashboard steps, migrations, Stripe webhook setup, and test-user seed: [`supabase/SETUP.md`](supabase/SETUP.md).
 
 ## Structure
 
@@ -20,6 +20,6 @@ Auth, credits, and private project images use a Nuxt BFF over Supabase. Password
 - `app/components/SiteFooter.vue` — reusable site footer
 - `app/layouts/default.vue` — wraps pages with header + footer
 - `app/pages/index.vue` — homepage
-- `server/api/` — Nuxt Nitro auth and profile APIs
+- `server/api/` — Nuxt Nitro auth, profile, checkout, and payment APIs
 - `supabase/` — SQL migrations and setup docs
 - `public/images/` — static images

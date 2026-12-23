@@ -59,6 +59,21 @@ export function useAuth() {
     }
   }
 
+  async function registerFromCheckout(sessionId: string, password: string) {
+    pending.value = true
+    try {
+      const data = await $fetch<AuthPayload>('/api/auth/register-from-checkout', {
+        method: 'POST',
+        body: { sessionId, password },
+      })
+      applySession(data)
+      ready.value = true
+      return data
+    } finally {
+      pending.value = false
+    }
+  }
+
   async function logout() {
     pending.value = true
     try {
@@ -120,6 +135,7 @@ export function useAuth() {
     loggedIn,
     fetchMe,
     login,
+    registerFromCheckout,
     logout,
     requestPasswordReset,
     resetPassword,

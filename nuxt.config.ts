@@ -13,6 +13,9 @@ export default defineNuxtConfig({
     openrouterApiKey: '',
     resendApiKey: '',
     resendFrom: 'GoGoSpace <beth.t@example.com>',
+    stripeSecretKey: '',
+    stripeWebhookSecret: '',
+    paymentNotifyEmail: 'info@gogospace.ai',
     public: {
       siteUrl: 'http://localhost:3000',
     },

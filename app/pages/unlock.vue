@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { CREDIT_PACKS } from '#shared/credit-packs'
+
 useHead({
   title: 'Unlock your designs — GoGoSpace',
   meta: [
@@ -9,34 +11,35 @@ useHead({
   ],
 })
 
-const plans = [
-  {
-    id: '1',
-    title: '1 design',
-    description: 'One-time purchase.',
-    price: 3.99,
-    priceLabel: 'US$3.99',
-  },
-  {
-    id: '20',
-    title: '20 designs / refinements',
-    description: 'Compare different styles and refine your designs.',
-    price: 9.99,
-    priceLabel: 'US$9.99',
-    popular: true,
-  },
-  {
-    id: '60',
-    title: '60 designs / refinements',
-    description: 'Explore every possibility and refine until it feels right.',
-    price: 19.99,
-    priceLabel: 'US$19.99',
-  },
-] as const
+const route = useRoute()
+const { loggedIn, ready, fetchMe } = useAuth()
 
-const selectedId = ref<(typeof plans)[number]['id']>('20')
+const selectedId = ref<(typeof CREDIT_PACKS)[number]['id']>('20')
+const pending = ref(false)
+const errorMessage = ref('')
 
-const selectedPlan = computed(() => plans.find((plan) => plan.id === selectedId.value) ?? plans[1])
+const selectedPlan = computed(() => CREDIT_PACKS.find((plan) => plan.id === selectedId.value) ?? CREDIT_PACKS[1])
+const cancelled = computed(() => route.query.checkout === 'cancelled')
+
+onMounted(async () => {
+  if (!ready.value) {
+    await fetchMe()
+  }
+  if (loggedIn.value) {
+    await navigateTo('/dashboard/payments')
+  }
+})
+
+async function onUnlock() {
+  errorMessage.value = ''
+  pending.value = true
+  try {
+    await startCreditCheckout(selectedPlan.value.id)
+  } catch (error: unknown) {
+    errorMessage.value = checkoutErrorMessage(error, 'Could not start Stripe checkout')
+    pending.value = false
+  }
+}
 </script>
 
 <template>
@@ -59,18 +62,22 @@ const selectedPlan = computed(() => plans.find((plan) => plan.id === selectedId.
         </p>
       </header>
 
+      <p v-if="cancelled" class="unlock-status" role="status">
+        Checkout was cancelled. Choose a pack when you are ready.
+      </p>
+
       <div class="unlock-plans" role="radiogroup" aria-label="Credit packs">
         <button
-          v-for="plan in plans"
+          v-for="plan in CREDIT_PACKS"
           :key="plan.id"
           type="button"
           class="unlock-plan"
-          :class="{ 'is-selected': selectedId === plan.id, 'is-popular': plan.popular }"
+          :class="{ 'is-selected': selectedId === plan.id, 'is-popular': 'popular' in plan && plan.popular }"
           role="radio"
           :aria-checked="selectedId === plan.id"
           @click="selectedId = plan.id"
         >
-          <span v-if="plan.popular" class="unlock-popular">MOST POPULAR</span>
+          <span v-if="'popular' in plan && plan.popular" class="unlock-popular">MOST POPULAR</span>
           <span class="unlock-radio" aria-hidden="true" />
           <span class="unlock-plan-copy">
             <span class="unlock-plan-title">{{ plan.title }}</span>
@@ -80,12 +87,21 @@ const selectedPlan = computed(() => plans.find((plan) => plan.id === selectedId.
         </button>
       </div>
 
-      <button type="button" class="btn btn-primary unlock-cta" @click.prevent>
+      <p v-if="errorMessage" class="unlock-error" role="alert">
+        {{ errorMessage }}
+      </p>
+
+      <button
+        type="button"
+        class="btn btn-primary unlock-cta"
+        :disabled="pending"
+        @click="onUnlock"
+      >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8" />
           <path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
         </svg>
-        Unlock designs · {{ selectedPlan.priceLabel }}
+        {{ pending ? 'Redirecting to Stripe…' : `Unlock designs · ${selectedPlan.priceLabel}` }}
       </button>
 
       <div class="unlock-secure">
