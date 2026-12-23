@@ -53,7 +53,7 @@ watch(
 
 useHead({
   title: computed(() =>
-    project.value?.style ? `${project.value.style} — GoGoSpace` : 'Project — GoGoSpace',
+    project.value?.style ? `${project.value.style} - Gogospace` : 'Project - Gogospace',
   ),
 })
 

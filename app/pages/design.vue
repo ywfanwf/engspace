@@ -3,7 +3,7 @@ import type { DesignStyleName } from '#shared/design-styles'
 import { DESIGN_STYLE_NAMES } from '#shared/design-styles'
 
 useHead({
-  title: 'Choose a style — GoGoSpace',
+  title: 'Choose a style - Gogospace',
   meta: [
     {
       name: 'description',

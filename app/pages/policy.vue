@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useHead({
-  title: 'Privacy Policy — GoGoSpace',
+  title: 'Privacy Policy - Gogospace',
   meta: [
     {
       name: 'description',

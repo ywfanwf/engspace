@@ -3,6 +3,10 @@ definePageMeta({
   middleware: 'guest',
 })
 
+useHead({
+  title: 'Interior Design AI - Gogospace',
+})
+
 const { register, triggerUpload } = useUploadAction()
 const { scrollToSection } = useSectionNav()
 const { loggedIn } = useAuth()

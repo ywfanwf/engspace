@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useHead({
-  title: 'Space Scan — GoGoSpace',
+  title: 'Space Scan - Gogospace',
   meta: [
     {
       name: 'description',

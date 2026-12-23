@@ -2,7 +2,7 @@
 import { CREDIT_PACKS } from '#shared/credit-packs'
 
 useHead({
-  title: 'Unlock your designs — GoGoSpace',
+  title: 'Unlock your designs - Gogospace',
   meta: [
     {
       name: 'description',

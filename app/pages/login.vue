@@ -4,7 +4,7 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Login — GoGoSpace',
+  title: 'Login - Gogospace',
   meta: [
     {
       name: 'description',

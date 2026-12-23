@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useHead({
-  title: 'Reset password — GoGoSpace',
+  title: 'Reset password - Gogospace',
   meta: [
     {
       name: 'description',

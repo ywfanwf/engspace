@@ -7,7 +7,7 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Payments & Settings — GoGoSpace',
+  title: 'Payments & Settings - Gogospace',
   meta: [
     {
       name: 'description',

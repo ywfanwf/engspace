@@ -13,7 +13,7 @@ type CheckoutState = {
 }
 
 useHead({
-  title: 'Payment successful — GoGoSpace',
+  title: 'Payment successful - Gogospace',
   meta: [
     {
       name: 'description',

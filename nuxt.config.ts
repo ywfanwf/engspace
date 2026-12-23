@@ -27,7 +27,15 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'GoGoSpace — AI interior design',
+      title: 'Interior Design AI - Gogospace',
+      titleTemplate: (titleChunk) => {
+        const homeTitle = 'Interior Design AI - Gogospace'
+        const suffix = ' - Gogospace'
+        if (!titleChunk || titleChunk === homeTitle || titleChunk === 'Interior Design AI') {
+          return homeTitle
+        }
+        return titleChunk.endsWith(suffix) ? titleChunk : `${titleChunk}${suffix}`
+      },
       meta: [
         {
           name: 'description',

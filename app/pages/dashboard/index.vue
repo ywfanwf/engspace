@@ -8,7 +8,7 @@ definePageMeta({
 })
 
 useHead({
-  title: 'Past Projects — GoGoSpace',
+  title: 'Past Projects - Gogospace',
   meta: [
     {
       name: 'description',

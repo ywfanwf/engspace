@@ -9,7 +9,7 @@ definePageMeta({
 })
 
 useHead({
-  title: 'New Project — GoGoSpace',
+  title: 'New Project - Gogospace',
 })
 
 const { profile, fetchMe } = useAuth()
