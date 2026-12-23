@@ -1832,7 +1832,9 @@ footer a:hover {
 .gen-orbit-beam {
   position: absolute;
   inset: 18%;
-  z-index: 3;
+  z-index: 5;
+  overflow: hidden;
+  border-radius: 50%;
   pointer-events: none;
 }
 
@@ -1845,49 +1847,34 @@ footer a:hover {
 
 .gen-orbit-beam-fan {
   position: absolute;
-  inset: -14%;
+  inset: -8%;
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    transparent 0deg 280deg,
-    rgba(70, 160, 255, 0.08) 310deg,
-    rgba(80, 170, 255, 0.32) 338deg,
-    rgba(126, 196, 255, 0.75) 352deg,
-    rgba(255, 255, 255, 0.95) 360deg
-  );
-  -webkit-mask-image: radial-gradient(
-    closest-side,
-    transparent 72%,
-    #000 78%,
-    #000 92%,
-    transparent 98%
-  );
-  mask-image: radial-gradient(
-    closest-side,
-    transparent 72%,
-    #000 78%,
-    #000 92%,
-    transparent 98%
+    transparent 0deg 268deg,
+    rgba(70, 160, 255, 0.05) 292deg,
+    rgba(80, 170, 255, 0.22) 332deg,
+    rgba(160, 214, 255, 0.55) 352deg,
+    rgba(255, 255, 255, 0.9) 360deg
   );
 }
 
 .gen-orbit-beam-arm {
   position: absolute;
-  top: -6px;
+  top: 0;
   left: 50%;
-  width: 4px;
-  height: 22px;
+  width: 3px;
+  height: 50%;
   transform: translateX(-50%);
-  border-radius: 2px;
-  background: linear-gradient(180deg, #fff 0%, #7ec8ff 55%, rgba(126, 196, 255, 0.2) 100%);
+  background: linear-gradient(180deg, #fff 0%, #7ec8ff 28%, rgba(126, 196, 255, 0.35) 70%, transparent 100%);
   box-shadow:
-    0 0 10px 2px rgba(80, 170, 255, 0.9),
-    0 0 22px 6px rgba(4, 77, 180, 0.4);
+    0 0 10px 2px rgba(80, 170, 255, 0.75),
+    0 0 22px 6px rgba(4, 77, 180, 0.3);
 }
 
 .gen-chip {
   position: absolute;
-  z-index: 2;
+  z-index: 6;
   width: 4.6rem;
   min-height: 4.35rem;
   padding: 0.45rem 0.3rem 0.4rem;
@@ -1906,7 +1893,7 @@ footer a:hover {
 }
 
 .gen-chip.is-active {
-  z-index: 3;
+  z-index: 7;
   background: #fff;
   color: var(--brand);
   border-color: rgba(4, 77, 180, 0.12);

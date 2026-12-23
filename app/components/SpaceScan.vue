@@ -31,7 +31,6 @@ let raf: number | null = null
 let startTs = 0
 let completeTimer: ReturnType<typeof setTimeout> | null = null
 const duration = 5200
-const potentialDuration = 380
 
 const outlineClip = computed(() => `inset(0 0 ${Math.max(0, 100 - scanPos.value)}% 0)`)
 const aspectCss = computed(() => cssAspectRatio(props.aspectRatio))
@@ -50,8 +49,7 @@ function tick(ts: number) {
 
   progress.value = Math.round(eased * 100)
   scanPos.value = eased * 100
-  const potentialT = Math.min(1, (ts - startTs) / potentialDuration)
-  potential.value = Math.round((1 - Math.pow(1 - potentialT, 3)) * potentialTarget)
+  potential.value = Math.round(t * potentialTarget)
 
   if (t < 1) {
     raf = requestAnimationFrame(tick)
