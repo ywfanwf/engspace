@@ -20,8 +20,10 @@ const emit = defineEmits<{
 }>()
 
 const percent = ref(0)
+const beamAngle = ref(0)
 const cap = 95 + Math.floor(Math.random() * 4)
 const duration = 40_000
+const beamPeriod = 2_400
 
 let raf: number | null = null
 let startTs = 0
@@ -48,6 +50,8 @@ function finish() {
 }
 
 function tick(ts: number) {
+  beamAngle.value = ((ts / beamPeriod) * 360) % 360
+
   if (!startTs) startTs = ts
 
   if (props.done) {
@@ -59,9 +63,7 @@ function tick(ts: number) {
   const eased = 1 - Math.pow(1 - t, 1.35)
   percent.value = Math.round(eased * cap)
 
-  if (t < 1) {
-    raf = requestAnimationFrame(tick)
-  }
+  raf = requestAnimationFrame(tick)
 }
 
 watch(
@@ -94,6 +96,15 @@ onBeforeUnmount(() => {
 
       <div class="gen-stage anim-rise d1">
         <div class="gen-orbit" aria-hidden="true" />
+        <div class="gen-orbit-beam" aria-hidden="true">
+          <div
+            class="gen-orbit-beam-spin"
+            :style="{ transform: `rotate(${beamAngle}deg)` }"
+          >
+            <span class="gen-orbit-beam-fan" />
+            <span class="gen-orbit-beam-arm" />
+          </div>
+        </div>
 
         <div
           v-for="style in orbitStyles"
