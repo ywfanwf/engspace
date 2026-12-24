@@ -51,6 +51,22 @@ export default defineNuxtConfig({
           href: 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Open+Sans:wght@600;700;800&display=swap',
         },
       ],
+      script: [
+        {
+          key: 'gtm',
+          src: 'https://www.googletagmanager.com/gtm.js?id=GTM-5B599TMB',
+          async: true,
+          tagPosition: 'head',
+          tagPriority: 'critical',
+        },
+        {
+          key: 'gtm-init',
+          innerHTML:
+            'window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag(\'js\', new Date());',
+          tagPosition: 'head',
+          tagPriority: 'critical',
+        },
+      ],
     },
   },
 
